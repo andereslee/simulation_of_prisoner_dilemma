@@ -145,6 +145,23 @@ simulation_of_prisoner_dilemma/
 2. 自动检测 Python 项目并部署
 3. 获取公网URL即可访问
 
+### PythonAnywhere（免费Python托管）
+
+1. 在 [PythonAnywhere](https://www.pythonanywhere.com) 注册免费账号
+2. 打开 **Consoles** → **Bash**，克隆仓库：
+   ```bash
+   git clone https://github.com/andereslee/simulation_of_prisoner_dilemma.git
+   cd simulation_of_prisoner_dilemma
+   pip install -r requirements.txt
+   ```
+3. 打开 **Web** 标签，点击 **Add a new web app**
+4. 选择 **Manual configuration** → **Python 3.9**
+5. 在 **Code** 部分：
+   - **Source code**: `/home/yourusername/simulation_of_prisoner_dilemma`
+   - **Working directory**: `/home/yourusername/simulation_of_prisoner_dilemma`
+   - **WSGI configuration file**: 编辑该文件，替换内容为 `pythonanywhere_wsgi.py` 中的内容（记得修改 `username`）
+6. 点击 **Reload** 即可访问
+
 ## 📝 配置说明
 
 编辑 `config.yaml` 来自定义模拟参数：
