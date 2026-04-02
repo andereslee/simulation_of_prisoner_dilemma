@@ -1,0 +1,90 @@
+{% extends "base.html" %}
+
+{% block title %}人工社会 - 囚徒困境模拟系统{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>人工社会仿真</h1>
+    <p>基于Epstein & Axtell的Sugarscape模型</p>
+</div>
+
+<div class="society-container">
+    <div class="control-panel">
+        <h2>参数设置</h2>
+        
+        <div class="form-group">
+            <label for="gridSize">空间尺寸:</label>
+            <input type="number" id="gridSize" class="form-control" value="50" min="20" max="100">
+        </div>
+        
+        <div class="form-group">
+            <label for="initialPopulation">初始人口:</label>
+            <input type="number" id="initialPopulation" class="form-control" value="200" min="50" max="1000">
+        </div>
+        
+        <div class="form-group">
+            <label for="steps">模拟步数:</label>
+            <input type="number" id="steps" class="form-control" value="200" min="50" max="1000">
+        </div>
+        
+        <div class="form-group">
+            <label for="strategies">参与策略:</label>
+            <input type="text" id="strategies" class="form-control" value="AlwaysCooperate,AlwaysDefect,TitForTat">
+        </div>
+        
+        <button id="runSociety" class="btn btn-primary">运行仿真</button>
+    </div>
+    
+    <div class="result-panel">
+        <h2>综合仪表盘</h2>
+        
+        <div class="dashboard-grid">
+            <div class="dashboard-card">
+                <h3>人口变化</h3>
+                <div id="populationChart" class="mini-chart"></div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>平均财富</h3>
+                <div id="wealthChart" class="mini-chart"></div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>合作率</h3>
+                <div id="cooperationChart" class="mini-chart"></div>
+            </div>
+            
+            <div class="dashboard-card">
+                <h3>基尼系数</h3>
+                <div id="giniChart" class="mini-chart"></div>
+            </div>
+        </div>
+        
+        <div class="final-stats">
+            <h3>最终统计</h3>
+            <div class="stats-row">
+                <div class="stat-box">
+                    <span class="stat-label">最终人口</span>
+                    <span id="finalPopulation" class="stat-value">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">平均财富</span>
+                    <span id="finalWealth" class="stat-value">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">最终合作率</span>
+                    <span id="finalCooperation" class="stat-value">-</span>
+                </div>
+                <div class="stat-box">
+                    <span class="stat-label">最终基尼系数</span>
+                    <span id="finalGini" class="stat-value">-</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/society.js') }}"></script>
+{% endblock %}

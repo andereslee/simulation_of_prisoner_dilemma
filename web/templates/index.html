@@ -1,0 +1,95 @@
+{% extends "base.html" %}
+
+{% block title %}首页 - 囚徒困境模拟系统{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h1>囚徒困境模拟系统</h1>
+    <p class="subtitle">从简单博弈到复杂社会的渐进式模拟平台</p>
+</div>
+
+<div class="features">
+    <h2>功能模块</h2>
+    <div class="feature-grid">
+        <a href="/game" class="feature-card">
+            <div class="feature-icon">🎮</div>
+            <h3>博弈模拟</h3>
+            <p>单轮/多轮博弈，收益矩阵可视化</p>
+        </a>
+        
+        <a href="/tournament" class="feature-card">
+            <div class="feature-icon">🏆</div>
+            <h3>策略锦标赛</h3>
+            <p>多策略循环赛，排行榜与对阵热力图</p>
+        </a>
+        
+        <a href="/evolution" class="feature-card">
+            <div class="feature-icon">🧬</div>
+            <h3>演化博弈</h3>
+            <p>种群演化动态，复制动态与入侵分析</p>
+        </a>
+        
+        <a href="/spatial" class="feature-card">
+            <div class="feature-icon">🗺️</div>
+            <h3>空间博弈</h3>
+            <p>网格空间博弈，网络拓扑支持</p>
+        </a>
+        
+        <a href="/society" class="feature-card">
+            <div class="feature-icon">🏘️</div>
+            <h3>人工社会</h3>
+            <p>资源景观、移动、繁殖与学习</p>
+        </a>
+    </div>
+</div>
+
+<div class="info-section">
+    <h2>关于囚徒困境</h2>
+    <div class="info-content">
+        <div class="info-block">
+            <h3>什么是囚徒困境？</h3>
+            <p>囚徒困境是博弈论中最经典的模型之一，展示了为什么即使合作对双方都有利，个体仍可能选择背叛。</p>
+        </div>
+        
+        <div class="info-block">
+            <h3>收益矩阵</h3>
+            <table class="payoff-table">
+                <tr>
+                    <th></th>
+                    <th>合作 (C)</th>
+                    <th>背叛 (D)</th>
+                </tr>
+                <tr>
+                    <th>合作 (C)</th>
+                    <td class="reward">R=3, R=3</td>
+                    <td class="sucker">S=0, T=5</td>
+                </tr>
+                <tr>
+                    <th>背叛 (D)</th>
+                    <td class="temptation">T=5, S=0</td>
+                    <td class="punishment">P=1, P=1</td>
+                </tr>
+            </table>
+            <p class="payoff-note">T(诱惑) > R(奖励) > P(惩罚) > S(受害)</p>
+        </div>
+        
+        <div class="info-block">
+            <h3>经典策略</h3>
+            <ul class="strategy-list">
+                <li><strong>Tit for Tat (以牙还牙)</strong>: 首轮合作，之后复制对手行为</li>
+                <li><strong>Always Cooperate</strong>: 始终合作</li>
+                <li><strong>Always Defect</strong>: 始终背叛</li>
+                <li><strong>Grudger (记仇者)</strong>: 首轮合作，一旦被背叛则永远背叛</li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+<div class="quick-start">
+    <h2>快速开始</h2>
+    <div class="quick-actions">
+        <button onclick="location.href='/game'" class="btn btn-primary">开始博弈</button>
+        <button onclick="location.href='/tournament'" class="btn btn-secondary">运行锦标赛</button>
+    </div>
+</div>
+{% endblock %}

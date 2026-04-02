@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+
+{% block title %}策略锦标赛 - 囚徒困境模拟系统{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>策略锦标赛</h1>
+    <p>多策略循环赛，复现Axelrod经典实验</p>
+</div>
+
+<div class="tournament-container">
+    <div class="control-panel">
+        <h2>参赛策略</h2>
+        
+        <div class="strategy-checkboxes">
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="AlwaysCooperate" checked>
+                Always Cooperate (始终合作)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="AlwaysDefect" checked>
+                Always Defect (始终背叛)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="TitForTat" checked>
+                Tit for Tat (以牙还牙)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="GenerousTitForTat" checked>
+                Generous TFT (宽容TFT)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="Grudger" checked>
+                Grudger (记仇者)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="Random">
+                Random (随机)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="SuspiciousTitForTat">
+                Suspicious TFT (怀疑TFT)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="TitForTwoTats">
+                Tit for Two Tats (两报还一报)
+            </label>
+            <label class="checkbox-label">
+                <input type="checkbox" name="strategy" value="Joss">
+                Joss
+            </label>
+        </div>
+        
+        <h2>参数设置</h2>
+        
+        <div class="form-group">
+            <label for="rounds">每场轮次:</label>
+            <input type="number" id="rounds" class="form-control" value="100" min="1" max="1000">
+        </div>
+        
+        <div class="form-group">
+            <label for="noise">噪声率:</label>
+            <input type="number" id="noise" class="form-control" value="0" min="0" max="0.5" step="0.01">
+        </div>
+        
+        <div class="form-group">
+            <label for="repetitions">重复次数:</label>
+            <input type="number" id="repetitions" class="form-control" value="1" min="1" max="100">
+        </div>
+        
+        <button id="runTournament" class="btn btn-primary">运行锦标赛</button>
+    </div>
+    
+    <div class="result-panel">
+        <h2>锦标赛结果</h2>
+        
+        <div id="rankingsTable" class="rankings-table" style="display:none;">
+            <table>
+                <thead>
+                    <tr>
+                        <th>排名</th>
+                        <th>策略</th>
+                        <th>得分</th>
+                    </tr>
+                </thead>
+                <tbody id="rankingsBody">
+                </tbody>
+            </table>
+        </div>
+        
+        <div id="resultsChart" class="chart-container"></div>
+        <div id="heatmapChart" class="chart-container"></div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/tournament.js') }}"></script>
+{% endblock %}

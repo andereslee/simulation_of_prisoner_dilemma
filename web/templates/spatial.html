@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block title %}空间博弈 - 囚徒困境模拟系统{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <h1>空间博弈</h1>
+    <p>网格空间与网络拓扑上的博弈模拟</p>
+</div>
+
+<div class="spatial-container">
+    <div class="control-panel">
+        <h2>参数设置</h2>
+        
+        <div class="form-group">
+            <label for="gridSize">网格尺寸:</label>
+            <input type="number" id="gridSize" class="form-control" value="50" min="10" max="100">
+        </div>
+        
+        <div class="form-group">
+            <label for="generations">世代数:</label>
+            <input type="number" id="generations" class="form-control" value="100" min="10" max="500">
+        </div>
+        
+        <div class="form-group">
+            <label for="initialCoopRate">初始合作率:</label>
+            <input type="number" id="initialCoopRate" class="form-control" value="0.5" min="0" max="1" step="0.1">
+        </div>
+        
+        <div class="form-group">
+            <label for="neighborhoodType">邻域类型:</label>
+            <select id="neighborhoodType" class="form-control">
+                <option value="moore">Moore (8邻居)</option>
+                <option value="von_neumann">Von Neumann (4邻居)</option>
+            </select>
+        </div>
+        
+        <button id="runSpatial" class="btn btn-primary">运行空间博弈</button>
+        
+        <hr>
+        
+        <h3>动画控制</h3>
+        <div class="animation-controls">
+            <button id="playBtn" class="btn btn-secondary" disabled>播放</button>
+            <button id="pauseBtn" class="btn btn-secondary" disabled>暂停</button>
+            <button id="resetBtn" class="btn btn-secondary" disabled>重置</button>
+        </div>
+        
+        <div class="form-group">
+            <label for="speedSlider">播放速度:</label>
+            <input type="range" id="speedSlider" min="1" max="10" value="5">
+        </div>
+    </div>
+    
+    <div class="result-panel">
+        <h2>空间分布</h2>
+        
+        <div id="spatialGrid" class="spatial-grid"></div>
+        
+        <div id="coopRateChart" class="chart-container"></div>
+        
+        <div class="spatial-stats">
+            <div class="stat-item">
+                <span class="stat-label">当前世代:</span>
+                <span id="currentGen" class="stat-value">0</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">当前合作率:</span>
+                <span id="currentCoopRate" class="stat-value">0%</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/spatial.js') }}"></script>
+{% endblock %}
